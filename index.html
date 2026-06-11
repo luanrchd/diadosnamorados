@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Tempo Juntos ❤️</title>
+    <style>
+        /* Estilização visual básica */
+        body { 
+            background-color: #ffeef8; 
+            font-family: 'Arial', sans-serif; 
+            text-align: center; 
+            color: #d63384; 
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 600px; margin: auto; }
+        
+        /* Estilo do Contador */
+        #contador { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            margin: 20px 0; 
+            padding: 20px; 
+            border: 2px solid #ffb6c1; 
+            border-radius: 20px; 
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Estilo do Carrossel */
+        .carrossel { 
+            position: relative; 
+            width: 100%; 
+            height: 400px; 
+            margin: auto; 
+            overflow: hidden; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            background: #f0f0f0;
+        }
+        .fotos img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* Ajusta a imagem sem distorcer */
+            display: none; 
+        }
+        .fotos img.active { display: block; } /* Mostra apenas a foto ativa */
+
+        /* Botões e Legenda */
+        .botoes { margin-top: 15px; }
+        button { 
+            background-color: #ffb6c1; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: bold;
+            color: white;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #d63384; }
+        #legenda { 
+            font-style: italic; 
+            margin-top: 15px; 
+            font-size: 1.2rem; 
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feliz Dia dos Namorados! ❤️</h1>
+        
+        <!-- O contador será atualizado pelo JavaScript -->
+        <div id="contador">Calculando nosso amor...</div>
+
+        <div class="carrossel">
+            <div class="fotos" id="galeria">
+                <!-- As 10 fotos em ordem decrescente (da última para a primeira) -->
+                <img src="Foto primeiro dia namorando.jpg" class="active" alt="Início de tudo">
+                <img src="primeiro encontro.jpg" alt="Primeiro encontro">
+                <img src="foto exporfeira.jpg" alt="Exporfeira">
+                <img src="foto no espelho.jpg" alt="Foto no espelho">
+                <img src="primeiro ano novo juntos.jpg" alt="Ano novo 1">
+                <img src="primeiro aniversário dela juntos.jpg" alt="Aniversário dela">
+                <img src="foto foda.jpg" alt="Foto foda">
+                <img src="2 anos de namoro.jpg" alt="2 anos">
+                <img src="segundo ano novo junto.jpg" alt="Ano novo 2">
+                <img src="foto mais recente.jpg" alt="Hoje">
+            </div>
+        </div>
+
+        <div class="botoes">
+            <button onclick="mudarFoto(-1)">⬅️ Anterior</button>
+            <button onclick="mudarFoto(1)">Próxima ➡️</button>
+        </div>
+        
+        <p id="legenda">Onde tudo começou...</p>
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÃO DO CONTADOR ---
+        // Para dar exatamente 2 anos, 2 meses e 17 dias em 11/06/2026:
+        const dataInicio = new Date(2024, 2, 25); // 25 de Março de 2024 [2]
+
+        function atualizarContador() {
+            const agora = new Date(); // Obtém a data atual do sistema [3]
+            
+            let anos = agora.getFullYear() - dataInicio.getFullYear();
+            let meses = agora.getMonth() - dataInicio.getMonth();
+            let dias = agora.getDate() - dataInicio.getDate();
+
+            if (dias < 0) {
+                meses--;
+                dias += 30; // Aproximação de dias no mês
+            }
+            if (meses < 0) {
+                anos--;
+                meses += 12;
+            }
+
+            document.getElementById("contador").innerHTML = 
+                `Juntos há: ${anos} anos, ${meses} meses e ${dias} dias! 😍`; [4]
+        }
+
+        // --- CONFIGURAÇÃO DO CARROSSEL ---
+        let fotoAtual = 0;
+        
+        // Legendas correspondentes a cada uma das 10 fotos
+        const legendas = [
+            "Dia 26/04/2024 foi quando tudo começou pra gente, dois bebês que se amavam muito (e continuam se amando)",
+            "Até hoje, um dos encontros mais marcantes que a gente teve, você perdendo sua bolsa, gol do bidon, sorvete e aquela pizzaburguer.",
+            "Nossa primeira fotinha impressa",
+            "Você sempre sendo a mais linda da foto.",
+            "Nosso primeiro ano novo juntos.",
+            "Época que você vivia indo na minha casa só pra ver série e filme.",
+            "O dia que você foi quase de madrugada na minha casa esperar seu pai!",
+            "Dois anos de namoro juntos, dois anos amando VOCÊ MAIS A CADA DIA",
+            "Ano novo, que consegui cumprir a promessa de levar de carro pela primeira vez após a habilitação.",
+            "EU TE AMO, DESCULPE POR NÃO CONSEGUIR BOTAR TODAS AS FOTOS."
+        ]; [5]
+
+        function mudarFoto(direcao) {
+            const fotos = document.querySelectorAll("#galeria img"); [6]
+            const legendaElemento = document.getElementById("legenda");
+
+            // Remove a classe 'active' da foto atual [7]
+            fotos[fotoAtual].classList.remove("active");
+
+            // Atualiza o índice (carrossel infinito)
+            fotoAtual += direcao;
+            if (fotoAtual >= fotos.length) fotoAtual = 0;
+            if (fotoAtual < 0) fotoAtual = fotos.length - 1;
+
+            // Mostra a nova foto e atualiza a legenda [4, 7]
+            fotos[fotoAtual].classList.add("active");
+            legendaElemento.innerHTML = legendas[fotoAtual];
+        }
+
+        // Inicializa o contador ao carregar a página [8, 9]
+        window.onload = atualizarContador;
+    </script>
+</body>
+</html>
